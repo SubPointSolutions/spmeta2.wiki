@@ -67,7 +67,7 @@ Here is a sample of field definitions:
         #endregion
     }
 ```
-Here is a sample of content type definition:
+Here is a sample of content type definitions:
 ```cs
 public class ContentTypeModels
     {
@@ -92,3 +92,119 @@ public class ContentTypeModels
         #endregion
     }
 ```
+Here is a sample of list definitions:
+```cs
+public static class ListModels
+    {
+        #region properties
+
+        public static ListDefinition TestList = new ListDefinition
+        {
+            Title = "__Test Item List",
+            Url = "TestItemList",
+            TemplateType = 100,
+            Description = "Test list to manage items",
+            ContentTypesEnabled = true
+        };
+
+        public static ListDefinition TestLibrary = new ListDefinition
+        {
+            Title = "__Test Document Library",
+            Url = "TestDocumentLibrary",
+            TemplateType = 101,
+            Description = "Test doc lib to manage docs",
+            ContentTypesEnabled = true
+        };
+
+        public static ListDefinition TestLinksList = new ListDefinition
+        {
+            Title = "__Links List",
+            Url = "TestLinksList",
+            TemplateName = "Links",
+            Description = "Test links list",
+            ContentTypesEnabled = true
+        };
+
+        #endregion
+    }
+```
+Finally, a few web definitions:
+```cs
+public static class WebModels
+    {
+        #region properties
+
+        public static WebDefinition Projects = new WebDefinition
+        {
+            Title = "Projects",
+            Description = "Some project site",
+            WebTemplate = "STS#0",
+            Url = "projects"
+        };
+
+        public static WebDefinition Teams = new WebDefinition
+        {
+            Title = "Teams",
+            Description = "Some team site",
+            WebTemplate = "STS#0",
+            Url = "teams"
+        };
+
+        #endregion
+    }
+```
+
+###Model
+Having definition is not enough. In order to provision artifacts, we need to know how the are related to each other: which fields are to be added to a content type, which lists are to be added to the list, and which list should be added to the web.
+
+In nutshell, all SharePoint artifacts are related and this relationship can be expressed by tree. To address that, SPMeta2 has SPMeta2.Models namespace with SPMeta2.Models.ModelNode class. ModelNode represents a tree node, stores Value, ChildNodes and events.
+
+Anyway, lets try to define a web with list in SPMeta2 way?
+Here is a sample with link to the previous web and list models. SPMeta2Model class is just a helper which works with ModelNode internally and provides readable syntax.
+
+```cs
+        public void CanDeployListModels()
+        {
+            var model = SPMeta2Model
+                            .NewModel()
+                            .AddWeb(WebModels.Projects)
+                            .WithLists(lists =>
+                            {
+                                lists
+                                    .AddList(ListModels.TestLibrary)
+                                    .AddList(ListModels.TestList)
+                                    .AddList(ListModels.TestLinksList);
+                            });
+        }
+```
+Let's take it to the next level and define fields and content types in our model?
+As easy as that, take a look:
+```cs
+public void CanDeployListModels()
+        {
+            var model = SPMeta2Model
+                            .NewModel()
+                            .AddWeb(WebModels.Projects)
+                            .WithFields(fields =>
+                            {
+                                fields
+                                    .AddField(FieldModels.Contact)
+                                    .AddField(FieldModels.Details);
+                            })
+                            .WithContentTypes(contentTypes =>
+                            {
+                                contentTypes
+                                    .AddContentType(ContentTypeModels.CustomItem)
+                                    .AddContentType(ContentTypeModels.CustomDocument);
+                            })
+                            .WithLists(lists =>
+                            {
+                                lists
+                                    .AddList(ListModels.TestLibrary)
+                                    .AddList(ListModels.TestList)
+                                    .AddList(ListModels.TestLinksList);
+                            });
+        }
+```
+
+
