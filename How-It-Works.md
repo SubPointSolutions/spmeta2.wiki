@@ -256,3 +256,44 @@ Actions and extensions methods make this happen in easy way:
 
 Don't forget to use SPMeta2.Syntax.Default.dll as most of the extension methods come within SPMeta2.Syntax.Default namespace.
 
+###Model provision
+Once we specified SharePoint artifact with POCO objects and created a model to reflect relationships between artifacts - we ready to provision our model to SharePoint via SSOM or CSOM.
+
+SPMeta2 defines SPMeta2.Services.ModelServiceBase for provision routines. ModelServiceBase service contains a pair of DeployModel/RetractModel methods which are supposed to be an entry point for provision operation.
+
+Making the next step, there are SPMeta2.CSOM.dll and SPMeta2.SSOM.dll which contain specific ModelServiceBase implementation for SSOM and CSOM. They are:
+* SPMeta2.CSOM.Services.CSOMProvisionService
+* SPMeta2.SSOM.Services.SSOMProvisionService
+
+Here is a sample to be used to deploy your model via CSOM:
+```cs
+public void CanDeployListModelsWithCSOM()
+        {
+            // construct your model tree as per samples
+            var model = GetWebModel();
+
+            using (var context = new ClientContext(webUrl))
+            {
+                var povisionService = new CSOMProvisionService();
+                povisionService.DeployModel(WebModelHost.FromClientContext(context), model);
+            }
+        }
+```
+Here is a sample to be used to deploy your model via SSOM:
+```cs
+public void CanDeployListModelsWithSSOM()
+        {
+            // construct your model tree as per samples
+            var model = GetWebModel();
+
+            using (var site = new SPSite(webUrl))
+            {
+                using (var web = site.OpenWeb())
+                {
+                    var povisionService = new SSOMProvisionService();
+                    povisionService.DeployModel(web, model);
+                }
+            }
+        }
+```
+###Model provision events - OnCreating/OnCreated
