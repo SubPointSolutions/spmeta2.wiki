@@ -25,7 +25,7 @@ The following dlls are delivered:
 * SPMeta2.CSOM.Behaviours.dll
 
 The following statement can be used to install package:
-`SPMeta2.CSOM.Foundation`
+`Install-Package SPMeta2.CSOM.Foundation`
 
 https://www.nuget.org/packages/SPMeta2.CSOM.Foundation
 
@@ -37,7 +37,7 @@ The following dlls are delivered:
 * SPMeta2.CSOM.Standard.Behaviours.dll
 
 The following statement can be used to install package:
-`SPMeta2.CSOM.Standard`
+`Install-Package SPMeta2.CSOM.Standard`
 
 https://www.nuget.org/packages/SPMeta2.CSOM.Standard
 
@@ -50,7 +50,7 @@ The following dlls are delivered:
 * SPMeta2.SSOM.Behaviours.dll
 
 The following statement can be used to install package:
-`SPMeta2.SSOM.Standard`
+`Install-Package SPMeta2.SSOM.Standard`
 
 https://www.nuget.org/packages/SPMeta2.SSOM.Foundation
 
@@ -66,7 +66,7 @@ The following dlls are delivered:
 * SPMeta2.Regression.Common.dll
 
 The following statement can be used to install package:
-`SPMeta2.Regression.Core`
+`Install-Package SPMeta2.Regression.Core`
 
 https://www.nuget.org/packages/SPMeta2.Regression.Core 
 
@@ -77,7 +77,7 @@ The following dlls are delivered:
 * SPMeta2.Regression.CSOM.dll
 
 The following statement can be used to install package:
-`SPMeta2.Regression.CSOM`
+`Install-Package SPMeta2.Regression.CSOM`
 
 https://www.nuget.org/packages/SPMeta2.Regression.CSOM
 
@@ -88,6 +88,6 @@ The following dlls are delivered:
 * SPMeta2.Regression.SSOM.dll
 
 The following statement can be used to install package:
-`SPMeta2.Regression.SSOM`
+`Install-Package SPMeta2.Regression.SSOM`
 
 https://www.nuget.org/packages/SPMeta2.Regression.SSOM
