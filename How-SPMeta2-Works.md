@@ -4,7 +4,7 @@ SPMeta2 has several important concepts which allows us to define provision flow 
 * Provision model with SSOM or CSOM provision service
 * Handle OnCreating/OnCreated events per every artifact defined to make additional tweaks
 
-###POCO definitions
+###Model definitions
 SPMeta2 contains POCO C# classes for most of SharePoint artifacts - fields, content types, lists, pages, web part, feature and the rest. 
 
 There are a few points around definitions:
@@ -297,3 +297,64 @@ public void CanDeployListModelsWithSSOM()
         }
 ```
 ###Model provision events - OnCreating/OnCreated
+As model definitions contain only minimal set of properties to be able to create SharePoint artifacts, there is a need to setup additional properties before or after artifact is being created/provisioned.
+
+Every tree node stores particular definition and set of OnCreating/OnCreated which are raised by SPMeta2 before/after artifact provision. These events allow us to get instance of the particular SharePoint artifact and setup its properties. This gives maximum flexibility to cover all possible cases we may have.
+
+Also, within CSOM provision we have instance of Microsoft.SharePoint.Client.Field, and for SSOM we have Microsoft.SharePoint.SPField instance. The same goes with other SharePoint artifacts depending if CSOM or SSOM is used.
+
+Finally, let's take a look on fields adjusting within CSOM provision.
+We use OnCreated even handler on ModelNode to attach our code after field has been provisioned. This allows us to get typed access to the field instance and, finally, setup all propeties we would like.
+````cs
+ public void CanDeployListModels()
+        {
+            var model = SPMeta2Model
+                            .NewModel()
+                            .AddWeb(WebModels.Projects)
+                            .WithFields(fields =>
+                            {
+                                fields
+                                    .AddField(FieldModels.Contact, contactField =>
+                                    {
+                                        contactField.OnCreated((FieldDefinition FieldDefinition, Microsoft.SharePoint.Client.Field spField) =>
+                                        {
+                                            spField.Required = true;
+                                            spField.Hidden = false;
+                                            spField.Title = "Group contact";
+
+                                        });
+                                    })
+                                    .AddField(FieldModels.Details);
+                            });
+
+        }
+```
+Also, there is the other way to setup SharePoint artifact properties in more readable way.
+MakeTitle/MakeHidden/MakeRequired ae just extension methods implemented for the Field class inside SPMeta2.CSOM.Behaviours.dll. 
+
+Adding more methods such as MakeChoices, MakeLookupConnectionToList or MakeConnectionToTermSet allows us to make more readable code, reuse complex implementation across projects and just stop reinvent the wheel. It is highly recommended to use or create MakeXXX extension methods for SharePoint artifact you may need.
+
+```cs
+public void CanDeployListModels()
+        {
+            var model = SPMeta2Model
+                            .NewModel()
+                            .AddWeb(WebModels.Projects)
+                            .WithFields(fields =>
+                            {
+                                fields
+                                    .AddField(FieldModels.Contact, contactField =>
+                                    {
+                                        contactField.OnCreated((FieldDefinition FieldDefinition, Microsoft.SharePoint.Client.Field spField) =>
+                                        {
+                                            spField
+                                                .MakeTitle("Group contact")
+                                                .MakeHidden(true)
+                                                .MakeRequired();
+                                        });
+                                    })
+                                    .AddField(FieldModels.Details);
+                            });
+
+        }
+```
