@@ -206,5 +206,53 @@ public void CanDeployListModels()
                             });
         }
 ```
+Finally, let's add fields to the content types and content types to the list?
+Actions and extensions methods make this happen in easy way:
+```cs
+        public void CanDeployListModels()
+        {
+            var model = SPMeta2Model
+                            .NewModel()
+                            .AddWeb(WebModels.Projects)
+                            .WithFields(fields =>
+                            {
+                                fields
+                                    .AddField(FieldModels.Contact)
+                                    .AddField(FieldModels.Details);
+                            })
+                            .WithContentTypes(contentTypes =>
+                            {
+                                contentTypes
+                                    .AddContentType(ContentTypeModels.CustomItem, contentType =>
+                                    {
+                                        contentType
+                                            .AddContentTypeFieldLink(FieldModels.Contact);
+                                    })
+                                    .AddContentType(ContentTypeModels.CustomDocument, contentType =>
+                                    {
+                                        contentType
+                                            .AddContentTypeFieldLink(FieldModels.Contact)
+                                            .AddContentTypeFieldLink(FieldModels.Details);
+                                    });
+                            })
+                            .WithLists(lists =>
+                            {
+                                lists
+                                    .AddList(ListModels.TestLibrary, library =>
+                                    {
+                                        library
+                                            .AddContentTypeLink(ContentTypeModels.CustomDocument)
+                                            .AddContentTypeLink(ContentTypeModels.CustomChildDocument);
+                                    })
+                                    .AddList(ListModels.TestList, testList =>
+                                    {
+                                        testList
+                                            .AddContentTypeLink(ContentTypeModels.CustomItem);
+                                    })
+                                    .AddList(ListModels.TestLinksList);
+                            });
+        }
+```
 
+Don't forget to use SPMeta2.Syntax.Default.dll as most of the extension methods come within SPMeta2.Syntax.Default namespace.
 
