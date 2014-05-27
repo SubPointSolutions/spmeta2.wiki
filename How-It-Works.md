@@ -1,1 +1,3 @@
-How It Works
+```cs
+Console.WriteLine("Fenced code blocks ftw!");
+```
