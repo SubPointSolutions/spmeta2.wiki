@@ -2,19 +2,19 @@ SPMeta2 has several important concepts which allows us to define provision flow 
 * Define artifacts to be provisioned
 * Define relationships between artifacts (build model)
 * Provision model with SSOM or CSOM provision service
-* Handle OnCreating/OnCreated events per every artifact defined to make additional tweaks
+* Handle OnCreating/OnCreated events for each artifact defined to make additional tweaks
 
 ###Model definitions
 SPMeta2 contains POCO C# classes for most of SharePoint artifacts - fields, content types, lists, pages, web part, feature and the rest. 
 
 There are a few points around definitions:
-* Definition stores minimal set of proprieties required to create an instance of the artifact
+* Definition stores the minimal set of properties required to create an instance of the artifact
 * Definition tweaks are done within OnCreating/OnCreated event handlers
 * Definition must be pure c# object 
-* Definition should not have any references, only plain propeties
+* Definition should not have any references, only plain properties
 * Definition must be able to be cloned
 
-The base class is SPMeta2.Definitions.DefinitionBase and there are following definitions per every SharePoint artifact:
+The base class is SPMeta2.Definitions.DefinitionBase and there are the following definitions per every SharePoint artifact:
 *     SPMeta2.Definitions.ContentTypeDefinition
 *     SPMeta2.Definitions.ContentTypeFieldLinkDefinition
 *     SPMeta2.Definitions.ContentTypeLinkDefinition
@@ -40,7 +40,7 @@ The base class is SPMeta2.Definitions.DefinitionBase and there are following def
 *     SPMeta2.Definitions.WebDefinition
 *     SPMeta2.Definitions.WebPartDefinition
 
-Here is a sample of field definitions:
+Here are some example field definitions:
 ```cs
  public static class FieldModels
     {
@@ -67,7 +67,7 @@ Here is a sample of field definitions:
         #endregion
     }
 ```
-Here is a sample of content type definitions:
+Here are a couple of content type definitions:
 ```cs
 public class ContentTypeModels
     {
@@ -92,7 +92,7 @@ public class ContentTypeModels
         #endregion
     }
 ```
-Here is a sample of list definitions:
+Here is a sample of some list definitions:
 ```cs
 public static class ListModels
     {
@@ -128,7 +128,7 @@ public static class ListModels
         #endregion
     }
 ```
-Finally, a few web definitions:
+Finally, a few web definitions to look at:
 ```cs
 public static class WebModels
     {
@@ -157,13 +157,13 @@ public static class WebModels
 ###Model
 Having definition is not enough. In order to provision artifacts, we need to know how the are related to each other: which fields are to be added to a content type, which lists are to be added to the list, and which list should be added to the web.
 
-In nutshell, all SharePoint artifacts are related and this relationship can be expressed by tree. To address that, SPMeta2 has SPMeta2.Models namespace with SPMeta2.Models.ModelNode class. ModelNode represents a tree node, stores Value, ChildNodes and events.
+In nutshell, all SharePoint artifacts are related and this relationship can be expressed by tree. To address that, SPMeta2 has SPMeta2.Models namespace with SPMeta2.Models.ModelNode class. ModelNode represents a tree node and stores the Value, ChildNodes and events.
 
-Anyway, lets try to define a web with list in SPMeta2 way?
+So how do we define a web with a list using SPMeta2?
 Here is a sample with link to the previous web and list models. SPMeta2Model class is just a helper which works with ModelNode internally and provides readable syntax.
 
 ```cs
-        public void CanDeployListModels()
+        public void CanDeployListModels() //For easier testing, we run our code in a Unit Test, hence the Can prefix on the function name
         {
             var model = SPMeta2Model
                             .NewModel()
@@ -177,7 +177,9 @@ Here is a sample with link to the previous web and list models. SPMeta2Model cla
                             });
         }
 ```
-Let's take it to the next level and define fields and content types in our model?
+Get used to method chaining, we'll be using that a lot.
+
+So how about we take it to the next level and define fields and content types in our model?
 As easy as that, take a look:
 ```cs
 public void CanDeployListModels()
@@ -257,7 +259,7 @@ Actions and extensions methods make this happen in easy way:
 Don't forget to use SPMeta2.Syntax.Default.dll as most of the extension methods come within SPMeta2.Syntax.Default namespace.
 
 ###Model provision
-Once we specified SharePoint artifact with POCO objects and created a model to reflect relationships between artifacts - we ready to provision our model to SharePoint via SSOM or CSOM.
+Once we have specified SharePoint artifact with POCO objects and created a model to reflect relationships between artifacts - we ready to provision our model to SharePoint via SSOM or CSOM. (CSOM is currently the recommended method, as it is compatible with SharePoint Online)
 
 SPMeta2 defines SPMeta2.Services.ModelServiceBase for provision routines. ModelServiceBase service contains a pair of DeployModel/RetractModel methods which are supposed to be an entry point for provision operation.
 
@@ -297,14 +299,14 @@ public void CanDeployListModelsWithSSOM()
         }
 ```
 ###Model provision events - OnCreating/OnCreated
-As model definitions contain only minimal set of properties to be able to create SharePoint artifacts, there is a need to setup additional properties before or after artifact is being created/provisioned.
+As model definitions contain only minimal set of properties to be able to create SharePoint artifacts, there is often a need to setup additional properties before or after artifact is being created/provisioned.
 
-Every tree node stores particular definition and set of OnCreating/OnCreated which are raised by SPMeta2 before/after artifact provision. These events allow us to get instance of the particular SharePoint artifact and setup its properties. This gives maximum flexibility to cover all possible cases we may have.
+Every tree node stores particular definition and set of OnCreating/OnCreated events which are raised by SPMeta2 before/after artifact provision. These events allow us to get instance of the particular SharePoint artifact and setup its properties. This gives maximum flexibility to cover all possible cases we may have.
 
-Also, within CSOM provision we have instance of Microsoft.SharePoint.Client.Field, and for SSOM we have Microsoft.SharePoint.SPField instance. The same goes with other SharePoint artifacts depending if CSOM or SSOM is used.
+Also, within CSOM provision we have an instance of Microsoft.SharePoint.Client.Field, and for SSOM we have a Microsoft.SharePoint.SPField instance. The same goes for other SharePoint artifacts depending on whether CSOM or SSOM is used.
 
-Finally, let's take a look on fields adjusting within CSOM provision.
-We use OnCreated even handler on ModelNode to attach our code after field has been provisioned. This allows us to get typed access to the field instance and, finally, setup all propeties we would like.
+Finally, let's take a look at how we may adjust fields within CSOM provision.
+We use OnCreated even handler on ModelNode to attach our code after the field has been provisioned. This allows us to get typed access to the field instance and, finally, setup all properties we would like.
 ````cs
  public void CanDeployListModels()
         {
@@ -329,10 +331,10 @@ We use OnCreated even handler on ModelNode to attach our code after field has be
 
         }
 ```
-Also, there is the other way to setup SharePoint artifact properties in more readable way.
-MakeTitle/MakeHidden/MakeRequired ae just extension methods implemented for the Field class inside SPMeta2.CSOM.Behaviours.dll. 
+Also, there is another way to setup SharePoint artifact properties in more readable way.
+MakeTitle/MakeHidden/MakeRequired are just extension methods implemented for the Field class inside SPMeta2.CSOM.Behaviours.dll. 
 
-Adding more methods such as MakeChoices, MakeLookupConnectionToList or MakeConnectionToTermSet allows us to make more readable code, reuse complex implementation across projects and just stop reinvent the wheel. It is highly recommended to use or create MakeXXX extension methods for SharePoint artifact you may need.
+Adding more methods such as MakeChoices, MakeLookupConnectionToList or MakeConnectionToTermSet allows us to make more readable code, reuse complex implementation across projects and just stop reinvent the wheel. It is strongly recommended to use or create MakeXXX extension methods for SharePoint artifact you may need.
 
 ```cs
 public void CanDeployListModels()
