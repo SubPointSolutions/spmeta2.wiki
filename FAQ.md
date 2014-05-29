@@ -51,3 +51,8 @@ Here is the current list of the definitions which are supported by SPMeta2 libra
 * SPMeta2.Definitions.UserCustomActionDefinition
 * SPMeta2.Definitions.WebDefinition
 * SPMeta2.Definitions.WebPartDefinition
+
+##### Do do I setup additional propertied of the artifact?
+SPMeta2 definitions store minimal set of properties required for artifact creation. It means that you cannot define most of the properties in the c# definition. 
+
+To address that, SPMeta2 raises up OnCreating/OnCreated event so that you can access actual SharePoint object, for instance, SPField for SSOM or Field for CSOM and setup necessary properties: Required, Title, RichTextMode and the rest. Refer to SPMeta2.SSOM.Behaviours, SPMeta2.CSOM.Behaviours and unit test projects to get more insights.
