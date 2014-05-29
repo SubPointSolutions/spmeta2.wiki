@@ -12,7 +12,7 @@ More details can be found here: [How SPMeta2 Works ](https://github.com/SubPoint
 Absolutely. Been using internally for a year or so, and been using in production for both SharePoint 2013 and O365. New features, enhancements and bug-fixes are being committed every single day.
 
 ##### Which version of SharePoint does SPMeta2 support?
-* SharePoint 2013 PS1 (SSOM/CSOM)
+* SharePoint 2013 SP1 (SSOM/CSOM)
 * SharePoint Online (CSOM)
 
 ##### Does SPMeta2 support SharePoint online and O365?
