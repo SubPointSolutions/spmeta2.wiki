@@ -1,1 +1,47 @@
-FAQ
+##### What is SPMeta2?
+
+##### How does it work?
+You define c# object, for example field or content type, and SPMeta2 creates or updates defined artifact via CSOM/SSOM. SPMeta2 raises OnCreating/OnCreated event so that you can access current instance and adjust it as you need. More details can be found in the following article - [How SPMeta2 Works ](https://github.com/SubPointSolutions/spmeta2/wiki/How-SPMeta2-Works)
+
+##### Which version of SharePoint does SPMeta2 support?
+* SharePoint 2013 PS1 (SSOM/CSOM)
+* SharePoint Online (CSOM)
+
+##### Does SPMeta2 support SharePoint online and O365?
+* Yes, it does. It is done via CSOM. 
+
+##### Does SPMeta2 support CSOM - client side side object model?
+* Yes, it does. Use [SPMeta2.CSOM.Foundation](https://www.nuget.org/packages/SPMeta2.CSOM.Foundation/) and [SPMeta2.CSOM.Standard](https://www.nuget.org/packages/SPMeta2.CSOM.Standard/) to get things done. 
+
+##### Does SPMeta2 support SSOM - server side object model?
+* Yes, it does. Use [SPMeta2.SSOM.Foundation NuGet package](https://www.nuget.org/packages/SPMeta2.SSOM.Foundation/) to get things done. SPMeta2.SSOM.Standard is coming up.
+
+##### Does SPMeta2 support JSOM - JavaScript object model?
+* Not yet. JSOM provision support is coming up implemented with TypeScript and SPTypeScript.
+
+##### What can I provision with SPMeta2?
+Here is the current list of the definitions which are supported by SPMeta2 library.
+* SPMeta2.Definitions.ContentTypeDefinition
+* SPMeta2.Definitions.ContentTypeFieldLinkDefinition
+* SPMeta2.Definitions.ContentTypeLinkDefinition
+* SPMeta2.Definitions.FeatureDefinition
+* SPMeta2.Definitions.FieldDefinition
+* SPMeta2.Definitions.FolderDefinition
+* SPMeta2.Definitions.ListDefinition
+* SPMeta2.Definitions.ListItemDefinition
+* SPMeta2.Definitions.ListItemFieldValueDefinition
+* SPMeta2.Definitions.ListViewDefinition
+* SPMeta2.Definitions.ModuleFileDefinition
+* SPMeta2.Definitions.PageDefinitionBase
+* SPMeta2.Definitions.PropertyDefinition
+* SPMeta2.Definitions.QuickLaunchNavigationNodeDefinition
+* SPMeta2.Definitions.SecurityGroupDefinition
+* SPMeta2.Definitions.SecurityGroupLinkDefinition
+* SPMeta2.Definitions.SecurityRoleDefinition
+* SPMeta2.Definitions.SecurityRoleLinkDefinition
+* SPMeta2.Definitions.SiteDefinition
+* SPMeta2.Definitions.SP2013WorkflowDefinition
+* SPMeta2.Definitions.SP2013WorkflowSubscriptionDefinition
+* SPMeta2.Definitions.UserCustomActionDefinition
+* SPMeta2.Definitions.WebDefinition
+* SPMeta2.Definitions.WebPartDefinition
