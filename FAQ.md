@@ -1,4 +1,5 @@
 ##### What is SPMeta2?
+SPMeta2 is a fluent API for code-based SharePoint artifact provisioning. It is a .NET 4.5 library to provide fluent API for SharePoint 2013 artifact with SSOM/CSOM (JSOM coming up) for both on premise and O365 SharePoint instances.  More details can be found in the following article - [What is SPMeta2?](https://github.com/SubPointSolutions/spmeta2/wiki)
 
 ##### How does it work?
 You define c# object, for example field or content type, and SPMeta2 creates or updates defined artifact via CSOM/SSOM. SPMeta2 raises OnCreating/OnCreated event so that you can access current instance and adjust it as you need. More details can be found in the following article - [How SPMeta2 Works ](https://github.com/SubPointSolutions/spmeta2/wiki/How-SPMeta2-Works)
