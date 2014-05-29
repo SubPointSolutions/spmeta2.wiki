@@ -8,6 +8,8 @@ More details can be found here:
 You define c# object, for example field or content type, and SPMeta2 creates or updates defined artifact via CSOM/SSOM. SPMeta2 raises OnCreating/OnCreated event so that you can access current instance and adjust it as you need. 
 
 More details can be found here: [How SPMeta2 Works ](https://github.com/SubPointSolutions/spmeta2/wiki/How-SPMeta2-Works)
+##### Is it safe to use?
+Absolutely. Been using internally for a year or so, and been using in production for both SharePoint 2013 and O365. New features, enhancements and bug-fixes are being committed every single day.
 
 ##### Which version of SharePoint does SPMeta2 support?
 * SharePoint 2013 PS1 (SSOM/CSOM)
@@ -66,4 +68,4 @@ You cannot provision several SharePoint artifacts via SPMeta2 or pure c# code. T
 
 The work around is to avoid creating and using such artifact at all. The cost of creating, maintaining and upgrading XML-based artifacts is just unbelievable, so do not create them. Consider other patterns and approaches to get things done.
 * Web Definition and Web Templates - avoid them, create your own custom page to allow people create and setup sites
-* * List Definitions - avoid them, create your own custom page to allow people create and setup lists
+* List Definitions - avoid them, create your own custom page to allow people create and setup lists
