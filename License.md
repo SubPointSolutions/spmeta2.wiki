@@ -1,4 +1,4 @@
-SPMeta2 library is licenses under Microsoft Public License (Ms-PL) license. 
+SPMeta2 library is licensed under Microsoft Public License (Ms-PL) license. 
 Please find more here:
 * [Microsoft Public License (Ms-PL)](http://www.microsoft.com/en-us/openness/licenses.aspx)
 * [How does MS-PL license work?](http://stackoverflow.com/questions/1424307/how-does-ms-pl-license-work)
