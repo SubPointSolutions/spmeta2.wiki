@@ -6,8 +6,8 @@ Provisioning site collection | in progress | in progress| not implemented |
 Provisioning web | done | done | not implemented |
 Activating farm feature | N/A | in progress | N/A |
 Activating web application feature | N/A | in progress | N/A |
-Activating site feature | done | done | N/A |
-Activating web feature | done | done | N/A |
+Activating site feature | done | done | not implemented |
+Activating web feature | done | done |not implemented |
 Provisioning security groups | done | done | not implemented |
 Provisioning security roles | done | done | not implemented |
 Adding security groups to lists | done | done | not implemented |
