@@ -1,4 +1,4 @@
-####Artifact provision support for CSOM/SSOM
+####Artifact provision support for CSOM/SSOM/JSOM
 
 Artifacts | CSOM | SSOM | JSOM
 ----|------|---- |----| 
