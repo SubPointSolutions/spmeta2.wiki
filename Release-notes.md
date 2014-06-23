@@ -1,5 +1,8 @@
 #### Upcoming release
-* Breaking changes on ModelServiceBase class: DeployModel/RetractModel methods receive ModelHostBase instance. <br/>
+* Breaking changes in BuiltInSiteFeatures (definitions were regenerated)
+* Breaking changes in BuiltInWebFeatures (definitions were regenerated)
+* Breaking changes on ModelServiceBase class: DeployModel/RetractModel methods receive ModelHostBase instance. 
+<br/>
 Use the following code to get provision up and running:
 ```
 SSOMProvisionService _provisionService = new SSOMProvisionService();
@@ -21,7 +24,7 @@ _provisionService.DeployModel(WebModelHost.FromClientContext(context), model);
 * SSOM handlers implementations: list item and list item value provision
 * Various validation improvements
 * BuiltInListDefinitions.Pages definition for "Pages" document library 
-
+* Added BuiltInWebApplicationFeatures and BuiltInFarmFeatures classes
 #### 1.0.161.1059
 
 * ContentType.DocumentTemplate and Web.SetupHomePage behavior for CSOM
