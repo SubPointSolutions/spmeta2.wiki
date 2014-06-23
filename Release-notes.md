@@ -25,6 +25,7 @@ _provisionService.DeployModel(WebModelHost.FromClientContext(context), model);
 * Various validation improvements
 * BuiltInListDefinitions.Pages definition for "Pages" document library 
 * Added BuiltInWebApplicationFeatures and BuiltInFarmFeatures classes
+* Added BuiltInSiteContentTypeId (definitions were generated based on SharePoint site) 
 #### 1.0.161.1059
 
 * ContentType.DocumentTemplate and Web.SetupHomePage behavior for CSOM
